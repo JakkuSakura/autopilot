@@ -116,6 +116,34 @@ class AutonomousNovelAutoPilot:
             error_msg = f"命令执行异常: {str(e)}"
             self.log_action("命令执行异常", error_msg)
             return "", error_msg, -1
+
+    def execute_system(self, command: str) -> int:
+        """
+        执行系统命令，输出直接打印到stdout (适用于长时间运行的任务)
+        
+        Args:
+            command: 要执行的命令
+            
+        Returns:
+            返回码
+        """
+        self.log_action(f"执行系统命令(输出到stdout): {command}")
+        
+        try:
+            # 使用os.system执行命令，输出直接到stdout
+            return_code = os.system(command)
+            
+            if return_code == 0:
+                self.log_action(f"命令执行成功")
+            else:
+                self.log_action(f"命令执行失败 (退出码: {return_code})")
+            
+            return return_code
+            
+        except Exception as e:
+            error_msg = f"命令执行异常: {str(e)}"
+            self.log_action("命令执行异常", error_msg)
+            return -1
     
     def exec_prompt(self, task_description: str) -> str:
         """
@@ -136,12 +164,12 @@ class AutonomousNovelAutoPilot:
 请根据任务要求生成高质量的中文小说内容。
 """
         
-        # 调用coding agent执行任务
-        stdout, stderr, return_code = self.execute_captured(f'echo "{prompt}" | claude code --prompt-file=-')
+        # 调用coding agent执行任务 - 使用system执行以便实时输出
+        return_code = self.execute_system(f'codex exec "{prompt}"')
         
-        if return_code == 0 and stdout.strip():
-            # 如果调用成功且有输出，处理结果
-            result = stdout.strip()
+        if return_code == 0:
+            # 如果调用成功，处理结果 (无stdout输出，因为直接打印到了控制台)
+            result = f"coding agent执行成功"
             
             # 根据任务类型执行相应的本地处理
             if "创建" in task_description and "小说" in task_description:
@@ -160,7 +188,7 @@ class AutonomousNovelAutoPilot:
                 return result
         else:
             # 如果调用失败，回退到模拟模式
-            self.log_action("Coding agent调用失败，回退到模拟模式", stderr)
+            self.log_action("Coding agent调用失败，回退到模拟模式", f"返回码: {return_code}")
             return self._fallback_execution(task_description)
     
     def _create_novel_structure(self) -> str:

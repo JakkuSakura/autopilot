@@ -2,13 +2,26 @@
   "novel_title": "自动生成小说",
   "current_chapter": 1,
   "total_chapters_planned": 10,
-  "word_count": 91,
-  "characters": {},
+  "word_count": 555,
+  "characters": {
+    "神秘的AI助手": {
+      "role": "配角",
+      "added_time": "2025-09-22T04:36:08.482028"
+    },
+    "时间研究专家王教授": {
+      "role": "配角",
+      "added_time": "2025-09-22T04:36:06.872223"
+    },
+    "年轻的实习生小刘": {
+      "role": "配角",
+      "added_time": "2025-09-22T04:36:07.897589"
+    }
+  },
   "plot_points": [],
   "current_scene": "开场",
   "writing_phase": "开头",
-  "last_action": "生成开头内容",
+  "last_action": "添加角色设定",
   "completion_status": "进行中",
   "start_time": "2025-09-22T04:10:50.859059",
-  "tasks_completed": 0
+  "tasks_completed": 8
 }
